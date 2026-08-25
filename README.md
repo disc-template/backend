@@ -65,6 +65,15 @@ Start the server in production mode:
 npm start
 ```
 
+Seed Cloud SQL `public.admins` from Supabase Auth IDs:
+
+```
+export SUPABASE_URL=...
+export SUPABASE_SERVICE_ROLE_KEY=...
+export DATABASE_URL=...
+npm run seed:admins
+```
+
 ## File organization
 
 Feel free to modify stuff inside the `src` directory or the `README`:
@@ -139,3 +148,9 @@ For testing, we use [Jest](https://jestjs.io/) as our testing framework.
 
 [Nodemon](https://nodemon.io/) is used for automatic server restarts during
 development.
+
+## Cloud Run verification
+- npm run build
+- PORT=8080 node dist/cloudrun.js
+- curl -i http://localhost:8080/health
+- Expect a single log line: "Cloud Run listening on 8080"
